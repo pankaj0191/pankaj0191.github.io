@@ -353,7 +353,7 @@ export function ioPanel(proc) {
   steps.forEach((li) => li.insertAdjacentHTML('afterbegin', `<i class="ic">${svg(li.dataset.ic)}</i>`));
   const el = document.createElement('div');
   el.className = 'io';
-  el.innerHTML = '<div class="now"><i class="ic"></i><div><small></small><strong></strong><p></p></div></div><div class="in"><small>Goes in</small><p></p></div><div class="out"><small>Comes back</small><p></p></div><span class="timer"></span>';
+  el.innerHTML = '<div class="now"><i class="ic"></i><div><small></small><strong></strong><p></p></div></div><div class="gin"><small>Goes in</small><p></p></div><div class="out"><small>Comes back</small><p></p></div><span class="timer"></span>';
   proc.before(el);
   const q = (sel) => el.querySelector(sel);
   const show = (i) => {
@@ -361,9 +361,9 @@ export function ioPanel(proc) {
     q('.now .ic').innerHTML = svg(li.dataset.ic);
     q('.now small').textContent = `Now happening · step ${i + 1} of ${steps.length}`;
     q('.now strong').textContent = li.querySelector('b').textContent;
-    q('.now p').textContent = li.querySelector('span').textContent;
-    q('.in p').textContent = li.dataset.in || '';
-    q('.out p').textContent = li.dataset.out || '';
+    q('.now p:last-child').textContent = li.querySelector('span').textContent;
+    q('.gin p').textContent = li.dataset.in || '';
+    q('.out > p').textContent = li.dataset.out || '';
   };
   show.progress = (u) => { el.style.setProperty('--u', u.toFixed(3)); el.classList.toggle('got', u > 0.5); };
   return show;

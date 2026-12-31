@@ -70,8 +70,8 @@ html:not(.js) .proc li { opacity: 1; }
 .io small { display: block; font: 600 11.5px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--soft); margin-bottom: 7px; }
 .io strong { display: block; font: 800 clamp(20px, 2vw, 28px)/1.05 var(--display); text-transform: uppercase; margin-bottom: 5px; }
 .io .now p { font-size: 15px; line-height: 1.4; color: var(--soft); margin: 0; }
-.io .in, .io .out { border-left: var(--b); }
-.io .in p, .io .out p { margin: 0; font: 500 clamp(16px, 1.4vw, 19px)/1.3 var(--body); }
+.io .gin, .io .out { border-left: var(--b); }
+.io .gin p, .io .out p { margin: 0; font: 500 clamp(16px, 1.4vw, 19px)/1.3 var(--body); }
 .io .out { position: relative; transition: background .35s, color .35s; }
 .io .out p { opacity: 0; transform: translateX(-8px); transition: opacity .4s, transform .4s; }
 .io .out::after { content: "Working on it…"; position: absolute; left: 18px; top: 42px; font: 500 13px/1 var(--mono); color: var(--soft); }
@@ -179,7 +179,7 @@ footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wr
   canvas.line { aspect-ratio: 1.25 / 1; max-height: 46vh; }
   .io { grid-template-columns: 1fr; }
   .io > div { min-height: 0; }
-  .io .in, .io .out { border-left: 0; border-top: var(--b); min-height: 84px; }
+  .io .gin, .io .out { border-left: 0; border-top: var(--b); min-height: 84px; }
   .proc li .ic { grid-row: span 2; margin: 0; width: 30px; height: 30px; }
   .proc b, .proc span { grid-column: 3; }
   .proc { grid-auto-flow: row; grid-auto-columns: auto; padding: 0 0 0 20px; }
