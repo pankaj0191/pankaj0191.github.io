@@ -311,8 +311,8 @@ export function ioPanel(proc) {
     a.firstChild.textContent = `Step ${String(i + 1).padStart(2, '0')} · ${li.querySelector('b').textContent} · goes in`;
     a.lastChild.textContent = li.dataset.in || '';
     b.lastChild.textContent = li.dataset.out || '';
-    el.classList.remove('tick');
+    el.classList.remove('beat');
     void el.offsetWidth;                 // restart the "comes back" animation for the new step
-    el.classList.add('tick');
+    el.classList.add('beat');
   };
 }

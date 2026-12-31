@@ -69,7 +69,7 @@ html:not(.js) .proc li { opacity: 1; }
 .io .out small { color: #fff; opacity: .85; padding-left: 12px; }
 .io p { margin: 0; font: 500 clamp(16px, 1.45vw, 20px)/1.3 var(--body); }
 .io .out p { padding-left: 12px; }
-.io.tick .out p { animation: ioin .45s ease 1.1s both; }
+.io.beat .out p { animation: ioin .45s ease 1.1s both; }
 @keyframes ioin { from { opacity: 0; transform: translateX(-10px); } }
 
 /* numbers */
@@ -201,7 +201,7 @@ footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wr
   .rack div:last-child { border-bottom: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .io.tick .out p { animation: none; }
+  .io.beat .out p { animation: none; }
   .js .wrap > *, .js .stage, .js .chat p { opacity: 1; transform: none; transition: none; animation: none; }
   .js .bar span { width: var(--w); padding: 15px 12px; transition: none; }
   .js .days li::after { transform: none; transition: none; }
