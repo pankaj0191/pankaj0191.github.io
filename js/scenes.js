@@ -11,7 +11,7 @@ const ease = (k) => k * k * (3 - 2 * k);
 
 const SCENES = {
   // ---- BolBill: a shop. Voice note leaves the phone, stock is matched, invoice comes back ----
-  bolbill({ T, mk, box, at, paint, fly, ride }) {
+  bolbill({ T, mk, box, cyl, at, paint, fly, ride, pic }) {
     at(box(0.6, 0.9, 0.6, T.shade), -10, 0.45, 0);
     at(box(1.9, 3.4, 0.3, T.shade), -10, 2.6, 0);                       // the owner's phone
     const screen = at(box(1.5, 2.8, 0.06, T.fill), -10, 2.6, 0.19);
@@ -29,22 +29,55 @@ const SCENES = {
     const lamp = at(mk(new THREE.SphereGeometry(0.36, 12, 8), T.fill), 4, 3.95, 0);
     at(box(2.8, 1.5, 2.2, T.shade), 8.5, 0.75, 0);                      // invoice printer
     at(box(2.0, 0.2, 1.8, T.fill), 8.5, 1.6, 0);
-    const sheet = box(1.3, 0.06, 1.75, SIGNAL);
-    const note = mk(new THREE.IcosahedronGeometry(0.42, 0), SIGNAL);
-    const S = [[-8.4, 2.6, 0.4], [-5.6, 2.6, 0], [-0.5, 2.6, 0.4], [4, 2.2, 0], [8.5, 2.4, 0]];
+    at(cyl(0.35, 0.6, 1.9, 10, T.fill), -12.3, 0.95, 0.9);              // the shop owner, speaking
+    at(mk(new THREE.SphereGeometry(0.42, 12, 8), T.fill), -12.3, 2.35, 0.9);
+    const bubble = (x, W, H) => {
+      x.fillStyle = '#fff'; x.strokeStyle = '#16140f'; x.lineWidth = 8;
+      x.beginPath(); x.roundRect(6, 6, W - 12, H - 46, 22); x.fill(); x.stroke();
+      x.beginPath(); x.moveTo(46, H - 42); x.lineTo(34, H - 6); x.lineTo(100, H - 42); x.fill(); x.stroke();
+      x.fillRect(52, H - 50, 40, 12);
+    };
+    const voice = pic(2.1, 1.4, (x, W, H) => {                          // the voice note
+      bubble(x, W, H);
+      const mid = (H - 40) / 2;
+      x.fillStyle = '#16140f'; x.beginPath(); x.moveTo(28, mid - 22); x.lineTo(28, mid + 22); x.lineTo(60, mid); x.fill();
+      x.fillStyle = '#f0461c';
+      for (let k = 0; k < 13; k++) { const h = 18 + 70 * Math.abs(Math.sin(k * 1.7 + 0.6)); x.fillRect(76 + k * 14, mid - h / 2, 8, h); }
+      x.fillStyle = '#5d574b'; x.font = '600 24px Menlo, monospace'; x.fillText('0:07', W - 82, H - 58);
+    });
+    const words = pic(2.7, 1.7, (x, W, H) => {                          // the same note as text
+      bubble(x, W, H);
+      x.fillStyle = '#16140f'; x.font = '600 30px Helvetica, Arial, sans-serif';
+      ['Gupta ji ka order', '50 bag cement', '20 bag baalu'].forEach((line, k) => x.fillText(line, 26, 50 + k * 40));
+    });
+    const pdf = pic(1.8, 2.3, (x, W, H) => {                            // the finished invoice
+      x.fillStyle = '#fff'; x.strokeStyle = '#16140f'; x.lineWidth = 8;
+      x.fillRect(6, 6, W - 12, H - 12);
+      x.fillStyle = '#f0461c'; x.fillRect(6, 6, W - 12, 72);
+      x.strokeRect(6, 6, W - 12, H - 12);
+      x.fillStyle = '#fff'; x.font = '700 34px Helvetica, Arial, sans-serif'; x.fillText('GST INVOICE', 24, 56);
+      x.fillStyle = '#b9b2a2';
+      for (let k = 0; k < 5; k++) x.fillRect(28, 112 + k * 36, W - 56 - (k % 2 ? 70 : 0), 12);
+      x.fillStyle = '#16140f'; x.font = '700 30px Helvetica, Arial, sans-serif'; x.fillText('TOTAL', 28, H - 44);
+      x.fillStyle = '#f0461c'; x.fillRect(W - 132, H - 92, 104, 62);
+      x.fillStyle = '#fff'; x.font = '700 34px Helvetica, Arial, sans-serif'; x.fillText('PDF', W - 116, H - 48);
+    });
+    const S = [[-10, 2.7, 1.0], [-5.6, 2.6, 0], [-0.5, 3.6, 0.9], [4, 2.5, 0.3], [8.5, 3.0, 0]];
     return { focus: [-10, -5.6, -0.5, 4, 8.5, -10], update(g, t) {
       const st = Math.floor(g), u = g - st, act = clamp(u * 2 - 1);
-      ride(note, S, g, [-10, 2.6, 0.4]);
-      note.visible = g < 4.5; note.rotation.y = t * 2;
-      note.scale.setScalar(st === 0 ? 1 + 0.25 * Math.sin(t * 12) : 1);
+      ride(voice, S, g, [-12.1, 3.0, 0.9]);
+      words.position.copy(voice.position);
+      voice.visible = g < 1.5; words.visible = g >= 1.5 && g < 4.5;
+      const beat = st === 0 ? 1 + 0.07 * Math.sin(t * 10) : 1;
+      voice.scale.set(2.1 * beat, 1.4 * beat, 1);
       paint(screen, st === 0 || g > 5.8 ? SIGNAL : T.fill);
-      rings.forEach((r, i) => { const s = 1 + (st === 1 ? 0.15 * Math.sin(t * 9 + i) : 0); r.scale.set(s, s, 1); r.rotation.z = t * (i === 1 ? -0.7 : 0.45); });
-      const scan = st === 2 && u < 0.75 ? Math.floor(t * 9) % bags.length : -1;
+      rings.forEach((r, i) => { const k = 1 + (st === 1 ? 0.15 * Math.sin(t * 9 + i) : 0); r.scale.set(k, k, 1); r.rotation.z = t * (i === 1 ? -0.7 : 0.45); });
+      const scan = st === 2 && u < 0.75 ? Math.floor(t * 5) % bags.length : -1;
       bags.forEach((b, i) => paint(b, i === scan || (g >= 2.75 && (i === 3 || i === 11)) ? SIGNAL : T.fill));
       paint(lamp, g >= 3.5 ? SIGNAL : T.fill);
-      sheet.visible = g >= 4.5;
-      if (st < 5) at(sheet, 8.5, 1.75 + act * 0.9, 0);
-      else fly(sheet, [8.5, 2.65, 0], [-10, 2.6, 0.5], ease(clamp(u * 1.4)), 3.5);
+      pdf.visible = g >= 4.5;
+      if (st < 5) at(pdf, 8.5, 2.3 + act * 1.2, 0.3);
+      else fly(pdf, [8.5, 3.5, 0.3], [-10, 2.7, 0.7], ease(clamp(u * 1.2)), 3);
     } };
   },
 
@@ -251,6 +284,17 @@ export function buildScene(section, THEMES) {
     box: (w, h, d, c, p) => mk(new THREE.BoxGeometry(w, h, d), c, p),
     cyl: (r1, r2, h, n, c, p) => mk(new THREE.CylinderGeometry(r1, r2, h, n), c, p),
     paint: (o, c) => o.m.color.setHex(c),
+    // a flat picture that always faces the viewer (a speech bubble, a PDF page)
+    pic(w, h, drawing) {
+      const c = document.createElement('canvas');
+      c.width = 320; c.height = Math.round(320 * h / w);
+      drawing(c.getContext('2d'), c.width, c.height);
+      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+      const o = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
+      o.scale.set(w, h, 1);
+      scene.add(o);
+      return o;
+    },
     // move to station i in the first half of step i, then wait there while the station works
     ride(o, S, g, start) {
       const i = Math.min(Math.floor(g), S.length - 1);
@@ -303,7 +347,7 @@ export function buildScene(section, THEMES) {
     }
     proc.style.setProperty('--p', ((g + 0.001) / n).toFixed(3));
     showIO.progress(g - now);
-    flags.forEach((f, k) => { f.visible = k === now; f.position.set(sc.focus[k], 6.1 + Math.sin(t * 3) * 0.12, 0); });
+    flags.forEach((f, k) => { f.visible = k === now; f.position.set(sc.focus[k], 5.6 + sc.focus[k] * 0.09 + Math.sin(t * 3) * 0.12, 0); });
     camX += ((follow ? sc.focus[now] : 0) - camX) * (follow ? 0.06 : 1);
     const look = new THREE.Vector3(camX, 2.3, 0);
     camera.position.copy(look).addScaledVector(dir, 60);
