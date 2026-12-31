@@ -2,6 +2,7 @@
 // stations are that project's real steps. One piece of work is followed down the
 // line, and the step list under the drawing lights up as it passes each station.
 import * as THREE from 'three';
+import { buildScene } from './scenes.js?v=3';
 
 const root = document.documentElement;
 root.classList.add('js');
@@ -300,7 +301,10 @@ function buildLine(section) {
   return { section, draw, visible: false };
 }
 
-const lines = [...document.querySelectorAll('[data-line]')].map(buildLine).filter(Boolean);
+const lines = [
+  ...[...document.querySelectorAll('[data-line]')].map(buildLine),
+  ...[...document.querySelectorAll('[data-scene]')].map((s) => buildScene(s, THEMES)),
+].filter(Boolean);
 const onScreen = new IntersectionObserver((entries) => {
   for (const e of entries) { const l = lines.find((x) => x.section === e.target); if (l) l.visible = e.isIntersecting; }
 }, { rootMargin: '120px' });
