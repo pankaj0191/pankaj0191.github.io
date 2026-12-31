@@ -268,7 +268,7 @@ export function buildScene(section, THEMES) {
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.setSize(w, h, false);
     follow = w < 760;                                   // on a phone the camera moves to the step in progress
-    const viewH = Math.max((follow ? 15 : 29) * h / w, follow ? 0 : 8.4);
+    const viewH = Math.max((follow ? 15 : 29) * h / w, follow ? 0 : 9.4);
     const viewW = viewH * w / h;
     camera.left = -viewW / 2; camera.right = viewW / 2; camera.top = viewH / 2; camera.bottom = -viewH / 2;
     camera.updateProjectionMatrix();
@@ -288,7 +288,7 @@ export function buildScene(section, THEMES) {
     }
     proc.style.setProperty('--p', ((g + 0.001) / n).toFixed(3));
     camX += ((follow ? sc.focus[now] : 0) - camX) * (follow ? 0.06 : 1);
-    const look = new THREE.Vector3(camX, 2.5, 0);
+    const look = new THREE.Vector3(camX, 2.3, 0);
     camera.position.copy(look).addScaledVector(dir, 60);
     camera.lookAt(look);
     renderer.render(scene, camera);
