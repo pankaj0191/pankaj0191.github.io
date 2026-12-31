@@ -325,8 +325,8 @@ export function buildScene(section, THEMES) {
     if (!w || !h) return;
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     renderer.setSize(w, h, false);
-    follow = w < 760;                                   // on a phone the camera moves to the step in progress
-    const viewH = Math.max((follow ? 15 : 29) * h / w, follow ? 0 : 9.4);
+    follow = w < 560;                                   // on a phone the camera moves to the step in progress
+    const viewH = Math.max((follow ? 15 : 30) * h / w, follow ? 0 : 11.5);
     const viewW = viewH * w / h;
     camera.left = -viewW / 2; camera.right = viewW / 2; camera.top = viewH / 2; camera.bottom = -viewH / 2;
     camera.updateProjectionMatrix();
