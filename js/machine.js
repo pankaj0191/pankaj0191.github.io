@@ -2,7 +2,7 @@
 // stations are that project's real steps. One piece of work is followed down the
 // line, and the step list under the drawing lights up as it passes each station.
 import * as THREE from 'three';
-import { buildScene, ioPanel } from './scenes.js?v=6';
+import { buildScene, ioPanel } from './scenes.js?v=7';
 
 const root = document.documentElement;
 root.classList.add('js');
@@ -36,7 +36,7 @@ document.querySelectorAll('[data-chain]').forEach((list, n) => {
   let i = 0;
   const paint = () => items.forEach((li, k) => { li.classList.toggle('now', k === i); li.classList.toggle('done', k < i); });
   paint();
-  if (!reduced) setInterval(() => { i = (i + 1) % (items.length + 1); paint(); }, 1500 + n * 150);
+  if (!reduced) setInterval(() => { i = (i + 1) % (items.length + 1); paint(); }, 3500 + n * 300);
 });
 
 // ---------- the drawings ----------
@@ -224,7 +224,7 @@ function buildLine(section) {
   const itemKind = section.dataset.item, doneKind = section.dataset.done || 'box';
   const convertX = Number(section.dataset.convert || 2) * GAP;
   const matchRate = section.dataset.match ? Number(section.dataset.match) : 1;
-  const SPEED = 2.5, SPACING = 4.4, LOOP = LEN + 2.5, COUNT = Math.floor(LOOP / SPACING);
+  const SPEED = 1.0, SPACING = 4.4, LOOP = LEN + 2.5, COUNT = Math.floor(LOOP / SPACING);
   const mix = ['voice', 'order', 'doc'];
   const items = [];
   for (let i = 0; i < COUNT; i++) {
@@ -291,6 +291,7 @@ function buildLine(section) {
       steps.forEach((li, k) => { li.classList.toggle('now', k === now); li.classList.toggle('done', k < now); });
     }
     proc.style.setProperty('--p', Math.max(0, Math.min(1, (leadX + GAP * 0.5) / (steps.length * GAP))).toFixed(3));
+    showIO.progress(Math.max(0, (leadX + GAP * 0.45) / GAP) % 1);
     plates.forEach((p, k) => p.scale.setScalar(1).multiply(new THREE.Vector3(k === now ? 1.7 : 1.2, k === now ? 1.13 : 0.8, 1)));
 
     const target = follow ? leadX : last / 2;

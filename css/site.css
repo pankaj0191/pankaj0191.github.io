@@ -34,8 +34,8 @@ img { max-width: 100%; height: auto; display: block; }
 .tick { font: 500 12.5px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--soft); margin-bottom: 16px; display: flex; gap: 10px; align-items: center; }
 .tick::before { content: ""; width: 10px; height: 10px; background: var(--signal); flex: none; }
 h1, h2 { font-family: var(--display); font-weight: 900; text-transform: uppercase; line-height: .95; }
-h1 { font-size: clamp(44px, 7.6vw, 116px); max-width: 12.5em; margin-bottom: 24px; }
-h2 { font-size: clamp(32px, 4.6vw, 66px); max-width: 17em; margin-bottom: 16px; }
+h1 { font-size: clamp(38px, 5.8vw, 86px); max-width: 12.5em; margin-bottom: 24px; }
+h2 { font-size: clamp(26px, 3.1vw, 44px); max-width: 20em; margin-bottom: 16px; }
 h1 em, h2 em { font-style: normal; color: var(--signal); }
 h3 { font: 600 12.5px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--signal); margin-bottom: 10px; }
 p { margin-bottom: 14px; }
@@ -60,17 +60,29 @@ canvas.line { display: block; width: 100%; aspect-ratio: 3.2 / 1; max-height: 50
 .proc li.now::before, .proc li.now b { color: var(--signal); }
 html:not(.js) .proc li { opacity: 1; }
 
-/* what goes into the current step and what comes back */
-.io { width: min(1180px, 100% - 2 * clamp(16px, 4vw, 48px)); margin: 18px auto 22px; display: grid; grid-template-columns: 1fr 1fr; border: var(--b); }
-.io > div { padding: 14px 18px 14px; min-height: 92px; position: relative; }
-.io .out { border-left: var(--b); background: var(--signal); color: #fff; }
-.io .out::before { content: "→"; position: absolute; left: -17px; top: 50%; width: 32px; height: 32px; margin-top: -16px; display: grid; place-items: center; background: var(--fg); color: var(--signal); font: 700 18px/1 var(--mono); border-radius: 50%; }
+/* the "now happening" card: current step, what goes in, what comes back */
+.io { width: min(1180px, 100% - 2 * clamp(16px, 4vw, 48px)); margin: 18px auto 26px; display: grid; grid-template-columns: 1.15fr 1fr 1fr; border: var(--b); position: relative; background: color-mix(in srgb, var(--fg) 5%, transparent); }
+.io > div { padding: 16px 18px 22px; min-height: 124px; }
+.io .now { display: flex; gap: 14px; align-items: flex-start; }
+.io .now .ic { flex: none; width: 58px; height: 58px; background: var(--signal); color: #fff; display: grid; place-items: center; }
+.io .now .ic svg { width: 62%; height: 62%; }
+.ic svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .io small { display: block; font: 600 11.5px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--soft); margin-bottom: 7px; }
-.io .out small { color: #fff; opacity: .85; padding-left: 12px; }
-.io p { margin: 0; font: 500 clamp(16px, 1.45vw, 20px)/1.3 var(--body); }
-.io .out p { padding-left: 12px; }
-.io.beat .out p { animation: ioin .45s ease 1.1s both; }
-@keyframes ioin { from { opacity: 0; transform: translateX(-10px); } }
+.io strong { display: block; font: 800 clamp(20px, 2vw, 28px)/1.05 var(--display); text-transform: uppercase; margin-bottom: 5px; }
+.io .now p { font-size: 15px; line-height: 1.4; color: var(--soft); margin: 0; }
+.io .in, .io .out { border-left: var(--b); }
+.io .in p, .io .out p { margin: 0; font: 500 clamp(16px, 1.4vw, 19px)/1.3 var(--body); }
+.io .out { position: relative; transition: background .35s, color .35s; }
+.io .out p { opacity: 0; transform: translateX(-8px); transition: opacity .4s, transform .4s; }
+.io .out::after { content: "Working on it…"; position: absolute; left: 18px; top: 42px; font: 500 13px/1 var(--mono); color: var(--soft); }
+.io.got .out { background: var(--signal); color: #fff; }
+.io.got .out small { color: #fff; }
+.io.got .out p { opacity: 1; transform: none; }
+.io.got .out::after { display: none; }
+.io .timer { position: absolute; left: 0; bottom: 0; height: 5px; width: calc(var(--u, 0) * 100%); background: var(--fg); }
+.proc li .ic { display: block; width: 34px; height: 34px; margin-bottom: 8px; color: var(--soft); }
+.proc li.now .ic { color: var(--signal); }
+.pn { font: 600 12.5px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--soft); margin-bottom: 10px; }
 
 /* numbers */
 .nums { display: grid; grid-template-columns: repeat(4, 1fr); border: var(--b); margin-top: 30px; }
@@ -142,7 +154,7 @@ figure { border: var(--b); background: #fff; }
 .rack div:nth-last-child(-n+3) { border-bottom: 0; }
 .rack p { font-size: 16px; }
 
-.huge { font-size: clamp(38px, 6.4vw, 96px); max-width: 13em; }
+.huge { font-size: clamp(32px, 4.8vw, 70px); max-width: 13em; }
 .steps { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(4, 1fr); border: var(--b); margin: 34px 0; }
 .steps li { counter-increment: s; padding: 18px 18px 16px; border-right: var(--b); display: grid; gap: 8px; align-content: start; }
 .steps li:last-child { border-right: 0; }
@@ -167,14 +179,14 @@ footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wr
   canvas.line { aspect-ratio: 1.25 / 1; max-height: 46vh; }
   .io { grid-template-columns: 1fr; }
   .io > div { min-height: 0; }
-  .io .out { border-left: 0; border-top: var(--b); }
-  .io .out::before { left: 50%; top: -16px; margin: 0 0 0 -16px; content: "↓"; }
-  .io .out small, .io .out p { padding-left: 0; }
+  .io .in, .io .out { border-left: 0; border-top: var(--b); min-height: 84px; }
+  .proc li .ic { grid-row: span 2; margin: 0; width: 30px; height: 30px; }
+  .proc b, .proc span { grid-column: 3; }
   .proc { grid-auto-flow: row; grid-auto-columns: auto; padding: 0 0 0 20px; }
   .proc::before, .proc::after { top: 0; bottom: 0; width: 4px; height: auto; }
   .proc::before { right: auto; }
   .proc::after { height: calc(var(--p, 0) * 100%); width: 4px; bottom: auto; }
-  .proc li { padding: 12px 0; border-bottom: 1px dashed color-mix(in srgb, var(--fg) 35%, transparent); display: grid; grid-template-columns: 30px 1fr; column-gap: 6px; }
+  .proc li { padding: 12px 0; border-bottom: 1px dashed color-mix(in srgb, var(--fg) 35%, transparent); display: grid; grid-template-columns: 30px 38px 1fr; column-gap: 6px; }
   .proc li::before { margin: 3px 0 0; grid-row: span 2; }
   .proc b { font-size: 20px; }
   .nums { grid-template-columns: 1fr 1fr; }
@@ -201,7 +213,6 @@ footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wr
   .rack div:last-child { border-bottom: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .io.beat .out p { animation: none; }
   .js .wrap > *, .js .stage, .js .chat p { opacity: 1; transform: none; transition: none; animation: none; }
   .js .bar span { width: var(--w); padding: 15px 12px; transition: none; }
   .js .days li::after { transform: none; transition: none; }

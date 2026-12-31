@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 
 const SIGNAL = 0xf0461c;
-const STEP = 2.6;                       // seconds per step
+const STEP = 7;                         // seconds per step
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (k) => k * k * (3 - 2 * k);
 
@@ -32,7 +32,7 @@ const SCENES = {
     const sheet = box(1.3, 0.06, 1.75, SIGNAL);
     const note = mk(new THREE.IcosahedronGeometry(0.42, 0), SIGNAL);
     const S = [[-8.4, 2.6, 0.4], [-5.6, 2.6, 0], [-0.5, 2.6, 0.4], [4, 2.2, 0], [8.5, 2.4, 0]];
-    return { focus: [-9, -5.6, -0.5, 4, 8.5, -2], update(g, t) {
+    return { focus: [-10, -5.6, -0.5, 4, 8.5, -10], update(g, t) {
       const st = Math.floor(g), u = g - st, act = clamp(u * 2 - 1);
       ride(note, S, g, [-10, 2.6, 0.4]);
       note.visible = g < 4.5; note.rotation.y = t * 2;
@@ -69,7 +69,7 @@ const SCENES = {
     const probe = mk(new THREE.SphereGeometry(0.28, 10, 8), SIGNAL);
     const wire = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(9.4, 1.62, -0.38), new THREE.Vector3(...slot(1))]), new THREE.LineBasicMaterial({ color: SIGNAL }));
     scene.add(wire);
-    return { focus: [-9, -5, 1.3, 1.3, 8.5, 6], update(g, t) {
+    return { focus: [-10, -5, 1.3, 1.3, 8.5, 8.5], update(g, t) {
       const st = Math.floor(g), u = g - st;
       doc.visible = g < 1.6;
       if (st === 0) fly(doc, [-10, 0.95, 0], [-5, 1.08, 0], ease(u), 1.6); else at(doc, -5, 1.08, 0);
@@ -117,7 +117,7 @@ const SCENES = {
     const blob = mk(new THREE.IcosahedronGeometry(0.42, 0), SIGNAL);
     const pulse = mk(new THREE.SphereGeometry(0.26, 10, 8), SIGNAL);
     const S = [[-8, 2.4, 0], [-5, 2.4, 0], [0, 1.5, 0]];
-    return { focus: [-9, -5, 0, 6.5, -2], update(g, t, lap) {
+    return { focus: [-10, -5, 0, 7.5, -10], update(g, t, lap) {
       const st = Math.floor(g), u = g - st, m = lap % 4, mast = [-10, 3.3, zs[m]];
       heads.forEach((h, i) => paint(h, i === m && (st === 0 || g >= 4.85) ? SIGNAL : T.fill));
       ride(blob, S, Math.min(g, 2.99), mast);
@@ -158,7 +158,7 @@ const SCENES = {
     const sheet = box(2.2, 0.05, 2.0, SIGNAL);
     const tag = box(0.5, 0.32, 0.08, SIGNAL);
     const S = [[-8.3, 1.3, 0.6], [-6, 1.06, 0], [-1.5, 1.7, 0], [3, 1.9, 0], [9, 2.6, 0]];
-    return { focus: [-9.5, -6, -1.5, 3.5, 9, 0], update(g, t) {
+    return { focus: [-10.5, -6, -1.5, 3.5, 9, -10.5], update(g, t) {
       const st = Math.floor(g), u = g - st;
       ride(ticket, S, g, [-10.5, 1, 1]);
       ticket.visible = g < 4.5;
@@ -195,7 +195,7 @@ const SCENES = {
     at(box(7, 0.7, 0.06, T.fill), 0, 3.4, -4.28);
     const orange = box(1, 0.7, 0.08, SIGNAL);
     const logs = [0, 1, 2, 3, 4].map((i) => at(box(1.8, 0.16, 2.2, i === 4 ? SIGNAL : T.fill), 9.5, 0.08 + i * 0.2, 0));
-    return { focus: [0, -7, 0, 0, 0, 7], update(g) {
+    return { focus: [0, -9.5, 0, 0, 0, 9.5], update(g) {
       const st = Math.floor(g), u = g - st, sx = -6.2 + 12.4 * clamp(g - 2);
       bar.visible = p1.visible = p2.visible = st === 2;
       at(bar, sx, 2.1, 0); at(p1, sx, 1.05, 3.2); at(p2, sx, 1.05, -3.2);
@@ -260,6 +260,19 @@ export function buildScene(section, THEMES) {
   };
   scene.add(new THREE.GridHelper(200, 100, T.grid, T.grid));
   const sc = SCENES[section.dataset.scene](kit);
+  // a numbered flag over the place where the current step is happening
+  const flags = steps.map((_, i) => {
+    const c = document.createElement('canvas'); c.width = c.height = 96;
+    const x = c.getContext('2d');
+    x.fillStyle = '#f0461c'; x.fillRect(0, 0, 96, 96);
+    x.fillStyle = '#fff'; x.font = '700 60px Menlo, monospace'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText(String(i + 1), 48, 52);
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+    const f = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex }));
+    f.scale.set(1.05, 1.05, 1);
+    scene.add(f);
+    return f;
+  });
 
   const dir = new THREE.Vector3(0.52, 0.5, 1).normalize();
   let follow = false, camX = 0;
@@ -277,7 +290,7 @@ export function buildScene(section, THEMES) {
   new ResizeObserver(resize).observe(canvas);
   resize();
 
-  const n = steps.length, total = n * STEP + 1.4;
+  const n = steps.length, total = n * STEP + 2;
   let active = -1;
   function draw(t) {
     const g = Math.min(n - 0.001, (t % total) / STEP);
@@ -289,6 +302,8 @@ export function buildScene(section, THEMES) {
       steps.forEach((li, k) => { li.classList.toggle('now', k === now); li.classList.toggle('done', k < now); });
     }
     proc.style.setProperty('--p', ((g + 0.001) / n).toFixed(3));
+    showIO.progress(g - now);
+    flags.forEach((f, k) => { f.visible = k === now; f.position.set(sc.focus[k], 6.1 + Math.sin(t * 3) * 0.12, 0); });
     camX += ((follow ? sc.focus[now] : 0) - camX) * (follow ? 0.06 : 1);
     const look = new THREE.Vector3(camX, 2.3, 0);
     camera.position.copy(look).addScaledVector(dir, 60);
@@ -298,21 +313,58 @@ export function buildScene(section, THEMES) {
   return { section, draw, visible: false };
 }
 
-// The readout between a drawing and its step list: what enters the current step and what it returns.
+// Pictures for the steps, so the process reads without the technical words.
+const ICONS = {
+  mic: 'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7',
+  text: 'M4 6h16M4 10h16M4 14h10M4 18h13',
+  search: 'M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 0 0 0-13zM15.5 15.5L21 21',
+  check: 'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM7.5 12.5l3 3l6-7',
+  doc: 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',
+  send: 'M3 11l18-8l-7 18l-3-7zM11 14l10-11',
+  upload: 'M12 16V4M7 9l5-5l5 5M4 20h16',
+  cut: 'M4 4h16v16H4zM4 12h16M12 4v16',
+  db: 'M5 6c0-1.7 3.1-3 7-3s7 1.3 7 3s-3.1 3-7 3s-7-1.3-7-3zM5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3',
+  ask: 'M4 4h16v12H10l-5 4v-4H4zM9.5 8.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .8-1 1.7',
+  pen: 'M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3',
+  pin: 'M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11zM12 8a2 2 0 1 0 0 4a2 2 0 0 0 0-4z',
+  chat: 'M4 4h16v12H10l-5 4v-4H4zM8 9h8M8 12h5',
+  task: 'M4 6l2 2l3-3M4 13l2 2l3-3M12 7h8M12 14h8M12 20h8M4 20h3',
+  cart: 'M3 4h3l2.5 11h9L20 7H7M9.5 20a1 1 0 1 0 0-2a1 1 0 0 0 0 2zM17 20a1 1 0 1 0 0-2a1 1 0 0 0 0 2z',
+  scan: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M4 12h16',
+  image: 'M4 5h16v14H4zM4 16l5-5l4 4l3-3l4 4M15 7a1 1 0 1 0 0 2a1 1 0 0 0 0-2z',
+  truck: 'M3 6h11v10H3zM14 10h4l3 3v3h-7zM7 19a2 2 0 1 0 0-4a2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4a2 2 0 0 0 0 4z',
+  print: 'M7 8V3h10v5M7 17H5V8h14v9h-2M7 13h10v8H7z',
+  tag: 'M3 12V4h8l10 10l-8 8zM7.5 7a1 1 0 1 0 0 2a1 1 0 0 0 0-2z',
+  download: 'M12 4v12M7 11l5 5l5-5M4 20h16',
+  table: 'M4 5h16v14H4zM4 10h16M4 14.5h16M10 5v14',
+  link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
+  chart: 'M4 20V4M4 20h16M8 16v-5M12 16V8M16 16v-3',
+  batch: 'M4 5h16v4H4zM4 11h16v4H4zM4 17h16v3H4z',
+  undo: 'M8 5L4 9l4 4M4 9h10a5 5 0 0 1 0 10H8',
+  inbox: 'M4 13l3-8h10l3 8v6H4zM4 13h5l1 2h4l1-2h5',
+  box: 'M4 8l8-4l8 4v8l-8 4l-8-4zM4 8l8 4l8-4M12 12v8',
+};
+const svg = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n] || ICONS.box}"/></svg>`;
+
+// The "now happening" card between a drawing and its step list: which step is running,
+// what goes into it, and (once the step has done its work) what comes back.
 export function ioPanel(proc) {
   const steps = [...proc.children];
+  steps.forEach((li) => li.insertAdjacentHTML('afterbegin', `<i class="ic">${svg(li.dataset.ic)}</i>`));
   const el = document.createElement('div');
   el.className = 'io';
-  el.innerHTML = '<div><small></small><p></p></div><div class="out"><small>Comes back</small><p></p></div>';
+  el.innerHTML = '<div class="now"><i class="ic"></i><div><small></small><strong></strong><p></p></div></div><div class="in"><small>Goes in</small><p></p></div><div class="out"><small>Comes back</small><p></p></div><span class="timer"></span>';
   proc.before(el);
-  const [a, b] = el.children;
-  return (i) => {
+  const q = (sel) => el.querySelector(sel);
+  const show = (i) => {
     const li = steps[i];
-    a.firstChild.textContent = `Step ${String(i + 1).padStart(2, '0')} · ${li.querySelector('b').textContent} · goes in`;
-    a.lastChild.textContent = li.dataset.in || '';
-    b.lastChild.textContent = li.dataset.out || '';
-    el.classList.remove('beat');
-    void el.offsetWidth;                 // restart the "comes back" animation for the new step
-    el.classList.add('beat');
+    q('.now .ic').innerHTML = svg(li.dataset.ic);
+    q('.now small').textContent = `Now happening · step ${i + 1} of ${steps.length}`;
+    q('.now strong').textContent = li.querySelector('b').textContent;
+    q('.now p').textContent = li.querySelector('span').textContent;
+    q('.in p').textContent = li.dataset.in || '';
+    q('.out p').textContent = li.dataset.out || '';
   };
+  show.progress = (u) => { el.style.setProperty('--u', u.toFixed(3)); el.classList.toggle('got', u > 0.5); };
+  return show;
 }

@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=6">
+<link rel="stylesheet" href="css/site.css?v=7">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Pankaj Kumar","url":"https://pankaj0191.github.io/","jobTitle":"Full-Stack Developer, AI Agents and Automation","email":"mailto:pk.parshar91@gmail.com","sameAs":["https://www.linkedin.com/in/pankaj-kumar-developer/","https://github.com/pankaj0191"],"knowsAbout":["AI agents","Retrieval-augmented generation","WhatsApp Cloud API","Shopify automation","Voice AI","Laravel","Node.js","React","Python"]}
 </script>
@@ -43,12 +43,12 @@
   </div>
   <div class="stage">
     <ol class="proc">
-      <li data-kind="hopper" data-in="A voice note, an order or a document" data-out="One job in the queue"><b>A manual task arrives</b><span>A voice note, an order, a document.</span></li>
-      <li data-kind="rings" data-in="The raw message" data-out="Text the agent can read"><b>The agent takes it in</b><span>On WhatsApp, Slack or a webhook.</span></li>
-      <li data-kind="press" data-in="Loose words" data-out="Names, items, dates and sizes"><b>It becomes clean data</b><span>Names, items, dates and sizes.</span></li>
-      <li data-kind="arm" data-in="Clean data" data-out="An invoice, a task or a print job"><b>The work gets done</b><span>In Shopify, ClickUp or your supplier's API.</span></li>
-      <li data-kind="gate" data-in="The finished action" data-out="A reply, a log line and an undo"><b>You get proof</b><span>A reply, a log line, an undo.</span></li>
-      <li data-kind="stack" data-in="One manual task" data-out="Done, with nobody typing"><b>Finished</b><span>No one typed anything.</span></li>
+      <li data-kind="hopper" data-ic="inbox" data-in="A voice note, an order or a document" data-out="One job in the queue"><b>A manual task arrives</b><span>A voice note, an order, a document.</span></li>
+      <li data-kind="rings" data-ic="mic" data-in="The raw message" data-out="Text the agent can read"><b>The agent takes it in</b><span>On WhatsApp, Slack or a webhook.</span></li>
+      <li data-kind="press" data-ic="table" data-in="Loose words" data-out="Names, items, dates and sizes"><b>It becomes clean data</b><span>Names, items, dates and sizes.</span></li>
+      <li data-kind="arm" data-ic="task" data-in="Clean data" data-out="An invoice, a task or a print job"><b>The work gets done</b><span>In Shopify, ClickUp or your supplier's API.</span></li>
+      <li data-kind="gate" data-ic="check" data-in="The finished action" data-out="A reply, a log line and an undo"><b>You get proof</b><span>A reply, a log line, an undo.</span></li>
+      <li data-kind="stack" data-ic="box" data-in="One manual task" data-out="Done, with nobody typing"><b>Finished</b><span>No one typed anything.</span></li>
     </ol>
   </div>
 </section>
@@ -91,17 +91,18 @@
 <!-- 4 · BolBill -->
 <section class="blk tint proj" id="bolbill" data-scene="bolbill">
   <div class="wrap">
-    <p class="tick">AI build 01 · WhatsApp agent</p>
-    <h2>BolBill: speak the order on WhatsApp, get a GST invoice back</h2>
+    <p class="tick">Skill 01 · WhatsApp automation</p>
+    <h2>Speak an order on WhatsApp, get the invoice back</h2>
+    <p class="pn">Project: BolBill, voice billing for small shops</p>
   </div>
   <div class="stage">
     <ol class="proc">
-      <li data-kind="tower" data-in="The owner speaks for 7 seconds" data-out="An audio file received by the bot"><b>Voice note on WhatsApp</b><span>The shop owner speaks in Hindi, English or Punjabi.</span></li>
-      <li data-kind="rings" data-in="Audio in Hindi" data-out="&quot;Gupta ji ka order — 50 bag cement, 20 bag baalu&quot;"><b>Whisper transcribes</b><span>Language is detected automatically.</span></li>
-      <li data-kind="shelf" data-in="&quot;Gupta ji&quot;, &quot;cement&quot;, &quot;baalu&quot;" data-out="Gupta Traders · Cement (bag) · Baalu (bag)"><b>Match client and items</b><span>Typos, phonetics and "ji" or "bhai" are handled.</span></li>
-      <li data-kind="gate" data-in="Order summary with rates, GST and total" data-out="The owner replies &quot;Yes&quot;"><b>Owner confirms</b><span>Rates, GST and total shown. Reply "Yes".</span></li>
-      <li data-kind="press" data-in="The confirmed order" data-out="Invoice.pdf with HSN codes and tax lines"><b>Build the GST invoice</b><span>A PDF with HSN codes and tax lines.</span></li>
-      <li data-kind="stack" data-in="Invoice.pdf" data-out="Delivered in the same WhatsApp chat"><b>PDF sent on WhatsApp</b><span>About 30 seconds after the voice note.</span></li>
+      <li data-kind="tower" data-ic="mic" data-in="The owner speaks for 7 seconds" data-out="An audio file received by the bot"><b>Voice note on WhatsApp</b><span>The shop owner speaks in Hindi, English or Punjabi.</span></li>
+      <li data-kind="rings" data-ic="text" data-in="Audio in Hindi" data-out="&quot;Gupta ji ka order — 50 bag cement, 20 bag baalu&quot;"><b>Whisper transcribes</b><span>Language is detected automatically.</span></li>
+      <li data-kind="shelf" data-ic="search" data-in="&quot;Gupta ji&quot;, &quot;cement&quot;, &quot;baalu&quot;" data-out="Gupta Traders · Cement (bag) · Baalu (bag)"><b>Match client and items</b><span>Typos, phonetics and "ji" or "bhai" are handled.</span></li>
+      <li data-kind="gate" data-ic="check" data-in="Order summary with rates, GST and total" data-out="The owner replies &quot;Yes&quot;"><b>Owner confirms</b><span>Rates, GST and total shown. Reply "Yes".</span></li>
+      <li data-kind="press" data-ic="doc" data-in="The confirmed order" data-out="Invoice.pdf with HSN codes and tax lines"><b>Build the GST invoice</b><span>A PDF with HSN codes and tax lines.</span></li>
+      <li data-kind="stack" data-ic="send" data-in="Invoice.pdf" data-out="Delivered in the same WhatsApp chat"><b>PDF sent on WhatsApp</b><span>About 30 seconds after the voice note.</span></li>
     </ol>
   </div>
   <div class="wrap detail">
@@ -126,17 +127,18 @@
 <!-- 5 · RAG -->
 <section class="blk dark proj" id="rag" data-scene="rag" data-dark>
   <div class="wrap">
-    <p class="tick">AI build 02 · Document assistant</p>
-    <h2>Chat with your own documents, with a page citation on every answer</h2>
+    <p class="tick">Skill 02 · AI search over your documents (RAG)</p>
+    <h2>Ask your own documents a question, get the answer with its page</h2>
+    <p class="pn">Project: Document assistant, private per user</p>
   </div>
   <div class="stage">
     <ol class="proc">
-      <li data-kind="hopper" data-in="A PDF, DOCX, CSV, TXT or web page URL" data-out="Raw text, page by page"><b>Upload</b><span>PDF, DOCX, CSV, TXT or a web page URL.</span></li>
-      <li data-kind="press" data-in="Page text (OCR if it is a scan)" data-out="Short passages, each tagged with its page"><b>Split into chunks</b><span>With OCR fallback for scanned pages.</span></li>
-      <li data-kind="shelf" data-in="The passages" data-out="Vectors stored in that user&#x27;s own collection"><b>Embed and store</b><span>Local embeddings into ChromaDB, per user.</span></li>
-      <li data-kind="rings" data-in="A question in plain language" data-out="The closest passages from that user&#x27;s library"><b>Question retrieves passages</b><span>Only from that user's own library.</span></li>
-      <li data-kind="arm" data-in="The question plus the retrieved passages" data-out="An answer, streamed word by word"><b>The model writes the answer</b><span>Streamed token by token.</span></li>
-      <li data-kind="gate" data-in="The answer and its sources" data-out="Page pill, snippet and page image"><b>Cite the page</b><span>Page pill, snippet and page image.</span></li>
+      <li data-kind="hopper" data-ic="upload" data-in="A PDF, DOCX, CSV, TXT or web page URL" data-out="Raw text, page by page"><b>Upload</b><span>PDF, DOCX, CSV, TXT or a web page URL.</span></li>
+      <li data-kind="press" data-ic="cut" data-in="Page text (OCR if it is a scan)" data-out="Short passages, each tagged with its page"><b>Split into chunks</b><span>With OCR fallback for scanned pages.</span></li>
+      <li data-kind="shelf" data-ic="db" data-in="The passages" data-out="Vectors stored in that user&#x27;s own collection"><b>Embed and store</b><span>Local embeddings into ChromaDB, per user.</span></li>
+      <li data-kind="rings" data-ic="ask" data-in="A question in plain language" data-out="The closest passages from that user&#x27;s library"><b>Question retrieves passages</b><span>Only from that user's own library.</span></li>
+      <li data-kind="arm" data-ic="pen" data-in="The question plus the retrieved passages" data-out="An answer, streamed word by word"><b>The model writes the answer</b><span>Streamed token by token.</span></li>
+      <li data-kind="gate" data-ic="pin" data-in="The answer and its sources" data-out="Page pill, snippet and page image"><b>Cite the page</b><span>Page pill, snippet and page image.</span></li>
     </ol>
   </div>
   <div class="wrap detail shotrow">
@@ -156,17 +158,18 @@
 <!-- 6 · Voice to task -->
 <section class="blk proj" id="voicetask" data-scene="voicetask">
   <div class="wrap">
-    <p class="tick">AI build 03 · Multi-channel agent</p>
-    <h2>Voice-to-Task: a voice note becomes an assigned, dated ClickUp task</h2>
+    <p class="tick">Skill 03 · Voice and chat into task management</p>
+    <h2>Say the task out loud, it appears in ClickUp</h2>
+    <p class="pn">Project: Voice-to-Task, one agent on four channels</p>
     <p class="sub">"Assign the website redesign to the design team, high priority, due Friday." Seconds later the task exists, and a link comes back in the chat.</p>
   </div>
   <div class="stage">
     <ol class="proc">
-      <li data-kind="tower" data-in="A voice note or message on Slack, WhatsApp or ClickUp chat" data-out="Audio or text handed to the agent"><b>Slack, WhatsApp or ClickUp</b><span>Four input channels, voice or text.</span></li>
-      <li data-kind="rings" data-in="Audio in mixed Hindi and English" data-out="&quot;Assign the website redesign to the design team, high priority, due Friday&quot;"><b>Whisper transcribes</b><span>Mixed Hindi and English is fine.</span></li>
-      <li data-kind="press" data-in="The transcript" data-out="Task: Website redesign · Owner: design team · Priority: high · Due: Friday&#x27;s date"><b>Extract tasks, dates, people</b><span>"By Friday" becomes a real date.</span></li>
-      <li data-kind="arm" data-in="The structured task" data-out="A ClickUp task in the right list, with a link"><b>Create the ClickUp task</b><span>Right list, owner and priority.</span></li>
-      <li data-kind="tower" data-in="The task link" data-out="A confirmation posted in the chat it came from"><b>Confirm in the same chat</b><span>Status changes sync back too.</span></li>
+      <li data-kind="tower" data-ic="chat" data-in="A voice note or message on Slack, WhatsApp or ClickUp chat" data-out="Audio or text handed to the agent"><b>Slack, WhatsApp or ClickUp</b><span>Four input channels, voice or text.</span></li>
+      <li data-kind="rings" data-ic="text" data-in="Audio in mixed Hindi and English" data-out="&quot;Assign the website redesign to the design team, high priority, due Friday&quot;"><b>Whisper transcribes</b><span>Mixed Hindi and English is fine.</span></li>
+      <li data-kind="press" data-ic="table" data-in="The transcript" data-out="Task: Website redesign · Owner: design team · Priority: high · Due: Friday&#x27;s date"><b>Extract tasks, dates, people</b><span>"By Friday" becomes a real date.</span></li>
+      <li data-kind="arm" data-ic="task" data-in="The structured task" data-out="A ClickUp task in the right list, with a link"><b>Create the ClickUp task</b><span>Right list, owner and priority.</span></li>
+      <li data-kind="tower" data-ic="send" data-in="The task link" data-out="A confirmation posted in the chat it came from"><b>Confirm in the same chat</b><span>Status changes sync back too.</span></li>
     </ol>
   </div>
   <div class="wrap">
@@ -183,7 +186,7 @@
 <!-- 7 · two more -->
 <section class="blk tint" id="more">
   <div class="wrap">
-    <p class="tick">AI builds 04 and 05</p>
+    <p class="tick">Skill 04 · Translation and sales assistants</p>
     <h2>Two more assistants: one for conversations, one for sales</h2>
     <div class="pair">
       <article>
@@ -217,17 +220,18 @@
 <!-- 8a · Shopify to print -->
 <section class="blk dark proj" id="shopify-print" data-scene="print" data-dark>
   <div class="wrap">
-    <p class="tick">Shopify automation 01</p>
-    <h2>Order-to-print: from Shopify to the printer with nobody typing</h2>
+    <p class="tick">Skill 05 · Shopify order automation</p>
+    <h2>Orders go from Shopify to the printer with nobody typing</h2>
+    <p class="pn">Project: Order-to-print for a wall-art business</p>
   </div>
   <div class="stage">
     <ol class="proc">
-      <li data-kind="hopper" data-in="A new Shopify order" data-out="Accepted if it is a marketplace order, skipped if already tagged"><b>Shopify order arrives</b><span>Marketplace orders only; tagged ones are skipped.</span></li>
-      <li data-kind="rings" data-in="Order line items and address" data-out="Size, orientation, artist, title, country"><b>Read the order</b><span>Size, orientation, artist, title, address.</span></li>
-      <li data-kind="shelf" data-in="Artist and title" data-out="A Dropbox link to the matching artwork file"><b>Find the artwork in Dropbox</b><span>Exact, then fuzzy, then folder search.</span></li>
-      <li data-kind="gate" data-in="Country and print size" data-out="The carrier for that parcel"><b>Pick the carrier</b><span>By country (NL, BE) and print size.</span></li>
-      <li data-kind="arm" data-in="Product code, file link, delivery details" data-out="A print job accepted by Probo"><b>Submit to Probo</b><span>Product code, file link, delivery block.</span></li>
-      <li data-kind="stack" data-in="The job result" data-out="A log entry and the &quot;bol-sent&quot; tag on the order"><b>Log and tag "bol-sent"</b><span>So it never goes to print twice.</span></li>
+      <li data-kind="hopper" data-ic="cart" data-in="A new Shopify order" data-out="Accepted if it is a marketplace order, skipped if already tagged"><b>Shopify order arrives</b><span>Marketplace orders only; tagged ones are skipped.</span></li>
+      <li data-kind="rings" data-ic="scan" data-in="Order line items and address" data-out="Size, orientation, artist, title, country"><b>Read the order</b><span>Size, orientation, artist, title, address.</span></li>
+      <li data-kind="shelf" data-ic="image" data-in="Artist and title" data-out="A Dropbox link to the matching artwork file"><b>Find the artwork in Dropbox</b><span>Exact, then fuzzy, then folder search.</span></li>
+      <li data-kind="gate" data-ic="truck" data-in="Country and print size" data-out="The carrier for that parcel"><b>Pick the carrier</b><span>By country (NL, BE) and print size.</span></li>
+      <li data-kind="arm" data-ic="print" data-in="Product code, file link, delivery details" data-out="A print job accepted by Probo"><b>Submit to Probo</b><span>Product code, file link, delivery block.</span></li>
+      <li data-kind="stack" data-ic="tag" data-in="The job result" data-out="A log entry and the &quot;bol-sent&quot; tag on the order"><b>Log and tag "bol-sent"</b><span>So it never goes to print twice.</span></li>
     </ol>
   </div>
   <div class="wrap">
@@ -244,17 +248,18 @@
 <!-- 8b · SKU -->
 <section class="blk proj" id="shopify-sku" data-scene="sku">
   <div class="wrap">
-    <p class="tick">Shopify automation 02</p>
-    <h2>Catalogue SKUs: 235,464 variants matched to a new supplier by script</h2>
+    <p class="tick">Skill 06 · Bulk data updates by script</p>
+    <h2>235,464 product variants matched to a new supplier</h2>
+    <p class="pn">Project: Catalogue SKU mapping for a print-on-demand store</p>
   </div>
   <div class="stage">
     <ol class="proc">
-      <li data-kind="hopper" data-in="The Shopify store" data-out="235,464 variants with their current SKUs"><b>Fetch the live catalogue</b><span>Every product and variant, through the API.</span></li>
-      <li data-kind="shelf" data-in="The supplier&#x27;s product list" data-out="344 type-and-size mappings"><b>Build the supplier lookup</b><span>Type, width and height, both orientations.</span></li>
-      <li data-kind="press" data-in="One variant: type, width, height" data-out="A supplier SKU, or &quot;no such size&quot;"><b>Map each variant to a SKU</b><span>Orange matched. Grey: supplier has no such size.</span></li>
-      <li data-kind="gate" data-in="All mapping results" data-out="105,796 matched · 129,668 unmatched · a sample to sign off"><b>Report before any change</b><span>Mapped, unmapped and a sample to sign off.</span></li>
-      <li data-kind="arm" data-in="The approved mappings" data-out="SKUs written in 22 batches of 5,000"><b>Batch update</b><span>5,000 at a time, with three retries.</span></li>
-      <li data-kind="stack" data-in="Every change made" data-out="Old and new SKU for each variant, ready to revert"><b>Log, retry, revert</b><span>Old and new SKU kept for every variant.</span></li>
+      <li data-kind="hopper" data-ic="download" data-in="The Shopify store" data-out="235,464 variants with their current SKUs"><b>Fetch the live catalogue</b><span>Every product and variant, through the API.</span></li>
+      <li data-kind="shelf" data-ic="table" data-in="The supplier&#x27;s product list" data-out="344 type-and-size mappings"><b>Build the supplier lookup</b><span>Type, width and height, both orientations.</span></li>
+      <li data-kind="press" data-ic="link" data-in="One variant: type, width, height" data-out="A supplier SKU, or &quot;no such size&quot;"><b>Map each variant to a SKU</b><span>Orange matched. Grey: supplier has no such size.</span></li>
+      <li data-kind="gate" data-ic="chart" data-in="All mapping results" data-out="105,796 matched · 129,668 unmatched · a sample to sign off"><b>Report before any change</b><span>Mapped, unmapped and a sample to sign off.</span></li>
+      <li data-kind="arm" data-ic="batch" data-in="The approved mappings" data-out="SKUs written in 22 batches of 5,000"><b>Batch update</b><span>5,000 at a time, with three retries.</span></li>
+      <li data-kind="stack" data-ic="undo" data-in="Every change made" data-out="Old and new SKU for each variant, ready to revert"><b>Log, retry, revert</b><span>Old and new SKU kept for every variant.</span></li>
     </ol>
   </div>
   <div class="wrap">
@@ -322,6 +327,6 @@
 </main>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>
-<script type="module" src="js/machine.js?v=6"></script>
+<script type="module" src="js/machine.js?v=7"></script>
 </body>
 </html>
