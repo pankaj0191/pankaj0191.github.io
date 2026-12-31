@@ -308,18 +308,30 @@ const lines = [
   ...[...document.querySelectorAll('[data-line]')].map(buildLine),
   ...[...document.querySelectorAll('[data-scene]')].map((s) => buildScene(s, THEMES)),
 ].filter(Boolean);
+// Each process has its own clock. It starts at step 1 when its drawing scrolls into
+// view, and rewinds when the visitor scrolls away, so nothing plays unseen.
+lines.forEach((l) => { l.t = 0; l.canvas = l.section.querySelector('canvas.line'); });
 const onScreen = new IntersectionObserver((entries) => {
-  for (const e of entries) { const l = lines.find((x) => x.section === e.target); if (l) l.visible = e.isIntersecting; }
-}, { rootMargin: '120px' });
-lines.forEach((l) => onScreen.observe(l.section));
+  for (const e of entries) {
+    const l = lines.find((x) => x.canvas === e.target);
+    if (!l) continue;
+    l.visible = e.isIntersecting;
+    if (!l.visible && !reduced) { l.t = 0; l.draw(0); }
+  }
+}, { threshold: 0.5 });
+lines.forEach((l) => onScreen.observe(l.canvas));
 
 if (reduced) {
   // a still drawing with the work part-way down the line
   const still = () => lines.forEach((l) => l.draw(7.5));
   still(); addEventListener('resize', still); setTimeout(still, 500);
 } else {
-  (function loop(ms) {
-    for (const l of lines) if (l.visible) l.draw(ms / 1000);
+  lines.forEach((l) => l.draw(0));
+  let last = performance.now();
+  (function loop(now) {
+    const dt = Math.min(0.1, (now - last) / 1000);
+    last = now;
+    for (const l of lines) if (l.visible) { l.t += dt; l.draw(l.t); }
     requestAnimationFrame(loop);
-  })(0);
+  })(last);
 }
