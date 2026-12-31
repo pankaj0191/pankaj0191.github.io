@@ -2,7 +2,7 @@
 // stations are that project's real steps. One piece of work is followed down the
 // line, and the step list under the drawing lights up as it passes each station.
 import * as THREE from 'three';
-import { buildScene, ioPanel } from './scenes.js?v=11';
+import { buildScene, ioPanel } from './scenes.js?v=12';
 
 const root = document.documentElement;
 root.classList.add('js');

@@ -77,7 +77,7 @@ const SCENES = {
       paint(lamp, g >= 3.5 ? SIGNAL : T.fill);
       pdf.visible = g >= 4.5;
       if (st < 5) at(pdf, 8.5, 2.4 + act * 1.5, 0.3);
-      else fly(pdf, [8.5, 3.9, 0.3], [-10, 2.7, 0.7], ease(clamp(u * 1.2)), 3);
+      else fly(pdf, [8.5, 3.9, 0.3], [-10, 2.7, 0.7], ease(clamp(u * 1.2)), 0.6);
     } };
   },
 
