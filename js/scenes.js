@@ -37,7 +37,7 @@ const SCENES = {
       x.beginPath(); x.moveTo(46, H - 42); x.lineTo(34, H - 6); x.lineTo(100, H - 42); x.fill(); x.stroke();
       x.fillRect(52, H - 50, 40, 12);
     };
-    const voice = pic(2.1, 1.4, (x, W, H) => {                          // the voice note
+    const voice = pic(3.0, 2.0, (x, W, H) => {                          // the voice note
       bubble(x, W, H);
       const mid = (H - 40) / 2;
       x.fillStyle = '#16140f'; x.beginPath(); x.moveTo(28, mid - 22); x.lineTo(28, mid + 22); x.lineTo(60, mid); x.fill();
@@ -45,12 +45,12 @@ const SCENES = {
       for (let k = 0; k < 13; k++) { const h = 18 + 70 * Math.abs(Math.sin(k * 1.7 + 0.6)); x.fillRect(76 + k * 14, mid - h / 2, 8, h); }
       x.fillStyle = '#5d574b'; x.font = '600 24px Menlo, monospace'; x.fillText('0:07', W - 82, H - 58);
     });
-    const words = pic(2.7, 1.7, (x, W, H) => {                          // the same note as text
+    const words = pic(3.7, 2.33, (x, W, H) => {                          // the same note as text
       bubble(x, W, H);
       x.fillStyle = '#16140f'; x.font = '600 30px Helvetica, Arial, sans-serif';
       ['Gupta ji ka order', '50 bag cement', '20 bag baalu'].forEach((line, k) => x.fillText(line, 26, 50 + k * 40));
     });
-    const pdf = pic(1.8, 2.3, (x, W, H) => {                            // the finished invoice
+    const pdf = pic(2.5, 3.2, (x, W, H) => {                            // the finished invoice
       x.fillStyle = '#fff'; x.strokeStyle = '#16140f'; x.lineWidth = 8;
       x.fillRect(6, 6, W - 12, H - 12);
       x.fillStyle = '#f0461c'; x.fillRect(6, 6, W - 12, 72);
@@ -62,22 +62,22 @@ const SCENES = {
       x.fillStyle = '#f0461c'; x.fillRect(W - 132, H - 92, 104, 62);
       x.fillStyle = '#fff'; x.font = '700 34px Helvetica, Arial, sans-serif'; x.fillText('PDF', W - 116, H - 48);
     });
-    const S = [[-10, 2.7, 1.0], [-5.6, 2.6, 0], [-0.5, 3.6, 0.9], [4, 2.5, 0.3], [8.5, 3.0, 0]];
+    const S = [[-10, 2.9, 1.0], [-5.6, 2.6, 0], [-0.5, 4.0, 0.9], [4, 2.6, 0.5], [8.5, 3.2, 0]];
     return { focus: [-10, -5.6, -0.5, 4, 8.5, -10], update(g, t) {
       const st = Math.floor(g), u = g - st, act = clamp(u * 2 - 1);
       ride(voice, S, g, [-12.1, 3.0, 0.9]);
       words.position.copy(voice.position);
       voice.visible = g < 1.5; words.visible = g >= 1.5 && g < 4.5;
       const beat = st === 0 ? 1 + 0.07 * Math.sin(t * 10) : 1;
-      voice.scale.set(2.1 * beat, 1.4 * beat, 1);
+      voice.scale.set(3.0 * beat, 2.0 * beat, 1);
       paint(screen, st === 0 || g > 5.8 ? SIGNAL : T.fill);
       rings.forEach((r, i) => { const k = 1 + (st === 1 ? 0.15 * Math.sin(t * 9 + i) : 0); r.scale.set(k, k, 1); r.rotation.z = t * (i === 1 ? -0.7 : 0.45); });
       const scan = st === 2 && u < 0.75 ? Math.floor(t * 5) % bags.length : -1;
       bags.forEach((b, i) => paint(b, i === scan || (g >= 2.75 && (i === 3 || i === 11)) ? SIGNAL : T.fill));
       paint(lamp, g >= 3.5 ? SIGNAL : T.fill);
       pdf.visible = g >= 4.5;
-      if (st < 5) at(pdf, 8.5, 2.3 + act * 1.2, 0.3);
-      else fly(pdf, [8.5, 3.5, 0.3], [-10, 2.7, 0.7], ease(clamp(u * 1.2)), 3);
+      if (st < 5) at(pdf, 8.5, 2.4 + act * 1.5, 0.3);
+      else fly(pdf, [8.5, 3.9, 0.3], [-10, 2.7, 0.7], ease(clamp(u * 1.2)), 3);
     } };
   },
 
