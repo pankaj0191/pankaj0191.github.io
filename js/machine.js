@@ -2,7 +2,7 @@
 // stations are that project's real steps. One piece of work is followed down the
 // line, and the step list under the drawing lights up as it passes each station.
 import * as THREE from 'three';
-import { buildScene } from './scenes.js?v=4';
+import { buildScene, ioPanel } from './scenes.js?v=5';
 
 const root = document.documentElement;
 root.classList.add('js');
@@ -62,6 +62,7 @@ function buildLine(section) {
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' }); }
   catch (err) { canvas.remove(); steps.forEach((s) => s.classList.add('now')); return null; }
   renderer.setClearColor(T.bg, 1);
+  const showIO = ioPanel(proc);
 
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 300);
@@ -286,6 +287,7 @@ function buildLine(section) {
     const now = Math.max(0, Math.min(steps.length - 1, Math.floor((leadX + GAP * 0.45) / GAP)));
     if (now !== active) {
       active = now;
+      showIO(now);
       steps.forEach((li, k) => { li.classList.toggle('now', k === now); li.classList.toggle('done', k < now); });
     }
     proc.style.setProperty('--p', Math.max(0, Math.min(1, (leadX + GAP * 0.5) / (steps.length * GAP))).toFixed(3));

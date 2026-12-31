@@ -231,6 +231,7 @@ export function buildScene(section, THEMES) {
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' }); }
   catch (err) { canvas.remove(); steps.forEach((s) => s.classList.add('now')); return null; }
   renderer.setClearColor(T.bg, 1);
+  const showIO = ioPanel(proc);
 
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 300);
@@ -284,6 +285,7 @@ export function buildScene(section, THEMES) {
     sc.update(g, t, Math.floor(t / total));
     if (now !== active) {
       active = now;
+      showIO(now);
       steps.forEach((li, k) => { li.classList.toggle('now', k === now); li.classList.toggle('done', k < now); });
     }
     proc.style.setProperty('--p', ((g + 0.001) / n).toFixed(3));
@@ -294,4 +296,23 @@ export function buildScene(section, THEMES) {
     renderer.render(scene, camera);
   }
   return { section, draw, visible: false };
+}
+
+// The readout between a drawing and its step list: what enters the current step and what it returns.
+export function ioPanel(proc) {
+  const steps = [...proc.children];
+  const el = document.createElement('div');
+  el.className = 'io';
+  el.innerHTML = '<div><small></small><p></p></div><div class="out"><small>Comes back</small><p></p></div>';
+  proc.before(el);
+  const [a, b] = el.children;
+  return (i) => {
+    const li = steps[i];
+    a.firstChild.textContent = `Step ${String(i + 1).padStart(2, '0')} · ${li.querySelector('b').textContent} · goes in`;
+    a.lastChild.textContent = li.dataset.in || '';
+    b.lastChild.textContent = li.dataset.out || '';
+    el.classList.remove('tick');
+    void el.offsetWidth;                 // restart the "comes back" animation for the new step
+    el.classList.add('tick');
+  };
 }
